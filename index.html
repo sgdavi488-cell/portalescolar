@@ -50,14 +50,14 @@
       <a class="nav-link" href="#notas" data-page="notas"><span class="nav-icon">▤</span> Notas e boletim</a>
       <a class="nav-link" href="#provas" data-page="provas"><span class="nav-icon">▣</span> Provas e atividades</a>
       <a class="nav-link" href="#avisos" data-page="avisos"><span class="nav-icon">♧</span> Comunicados</a>
-      <div class="sidebar-bottom"><div class="profile-mini"><div class="avatar">DS</div><div><strong>Davi Silva</strong><small>9º ano · Turma A</small></div></div><button class="logout" id="logout">↪ &nbsp; Sair da conta</button></div>
+      <div class="sidebar-bottom"><div class="profile-mini"><div class="avatar">DS</div><div><strong id="studentSidebarName">Davi Silva</strong><small>9º ano · Turma A</small></div></div><button class="logout" id="logout">↪ &nbsp; Sair da conta</button></div>
     </aside>
     <main class="main">
-      <header class="topbar"><div style="display:flex;align-items:center;gap:13px"><button class="icon-btn mobile-menu" id="menuBtn" aria-label="Abrir menu">☰</button><div class="crumb">Portal do aluno&nbsp; / &nbsp;<span id="crumbName">Visão geral</span></div></div><div class="top-right"><button class="icon-btn" aria-label="Notificações">♧</button><div class="user-top"><div class="avatar">DS</div><div><strong>Davi Silva</strong><small>Estudante</small></div></div></div></header>
+      <header class="topbar"><div style="display:flex;align-items:center;gap:13px"><button class="icon-btn mobile-menu" id="menuBtn" aria-label="Abrir menu">☰</button><div class="crumb">Portal do aluno&nbsp; / &nbsp;<span id="crumbName">Visão geral</span></div></div><div class="top-right"><button class="icon-btn" aria-label="Notificações">♧</button><div class="user-top"><div class="avatar">DS</div><div><strong id="studentTopName">Davi Silva</strong><small>Estudante</small></div></div></div></header>
 
       <section class="section active" id="page-inicio">
         <h1 class="page-title">Visão geral</h1><p class="page-sub">Acompanhe seu desempenho e organize sua rotina escolar.</p>
-        <div class="welcome"><div><h2>Olá, Davi! 👋</h2><p>Que bom ter você por aqui. Continue se dedicando aos seus objetivos.</p></div><div class="welcome-tag">ANO LETIVO 2026</div></div>
+        <div class="welcome"><div><h2 id="studentWelcome">Olá, Davi! 👋</h2><p>Que bom ter você por aqui. Continue se dedicando aos seus objetivos.</p></div><div class="welcome-tag">ANO LETIVO 2026</div></div>
         <div class="stats">
           <div class="stat"><div class="stat-top">Média geral <span class="stat-icon">★</span></div><div class="stat-value">8,4</div><div class="stat-foot">Bom desempenho geral</div></div>
           <div class="stat"><div class="stat-top">Frequência <span class="stat-icon">✓</span></div><div class="stat-value">96%</div><div class="stat-foot">Presença nas aulas</div></div>
@@ -221,7 +221,7 @@
         loginPage.style.display='none'; document.getElementById('loginError').style.display='none';
         if(user.role==='secretary'){refreshSecretary();document.getElementById('secretaryPanel').classList.remove('admin-hidden');}
         else if(user.role==='teacher'){document.getElementById('teacherIdentity').textContent=user.name+' · '+user.className;refreshTeacher();document.getElementById('teacherPanel').classList.remove('admin-hidden');}
-        else {app.style.display='block';}
+        else {const studentName=user.name||'Davi Silva';document.getElementById('studentSidebarName').textContent=studentName;document.getElementById('studentTopName').textContent=studentName;document.getElementById('studentWelcome').textContent='Olá, '+studentName+'!';app.style.display='block';}
       } else document.getElementById('loginError').style.display='block';
     });
     document.getElementById('showPass').addEventListener('click', function(){
