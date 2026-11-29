@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10233f">
+  <title>Portal do Aluno | EduConnect</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap');
+    :root{--navy:#10233f;--blue:#2864dc;--blue2:#477ff0;--ink:#17243a;--muted:#78869a;--line:#e8edf4;--bg:#f4f7fb;--white:#fff;--green:#15966a;--orange:#d88924;--red:#d94b59;--shadow:0 12px 35px rgba(22,43,77,.07)}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif}button,input{font:inherit}button{cursor:pointer}
+    .login-page{min-height:100vh;display:grid;grid-template-columns:1.05fr .95fr;background:#fff}.login-side{background:linear-gradient(145deg,#10233f,#173c70 68%,#2864dc);padding:56px clamp(28px,7vw,100px);color:#fff;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}.login-side:before,.login-side:after{content:"";position:absolute;border:1px solid #ffffff20;border-radius:50%;width:430px;height:430px;right:-160px;top:15%}.login-side:after{width:300px;height:300px;right:-95px;top:25%}.brand{display:flex;align-items:center;gap:12px;font-family:Manrope,sans-serif;font-weight:800;font-size:20px;letter-spacing:-.5px}.brand-mark{width:40px;height:40px;background:#ffffff1b;border:1px solid #ffffff35;border-radius:13px;display:grid;place-items:center;font-size:20px}.login-copy{position:relative;z-index:1;max-width:480px;margin:65px 0}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:2px;font-weight:800;color:#b9d0ff}.login-copy h1{font:800 clamp(34px,4vw,54px)/1.12 Manrope,sans-serif;letter-spacing:-2px;margin:18px 0}.login-copy p{color:#d4e0f4;line-height:1.8;font-size:15px;max-width:390px}.side-bottom{font-size:12px;color:#c4d2e8}.login-main{display:grid;place-items:center;padding:40px 24px}.login-card{width:min(100%,420px)}.mobile-brand{display:none;color:var(--navy);margin-bottom:38px}.login-card h2{font:800 30px Manrope,sans-serif;letter-spacing:-1px;margin:0 0 9px}.sub{color:var(--muted);font-size:14px;margin:0 0 32px}.field{margin:19px 0}.field label{display:block;font-weight:700;font-size:13px;margin-bottom:9px}.field input{width:100%;height:49px;border:1px solid #dfe6ef;border-radius:10px;padding:0 14px;outline:none;color:var(--ink);background:#fff;transition:.2s}.field input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2864dc16}.password-wrap{position:relative}.password-wrap input{padding-right:75px}.show-pass{position:absolute;right:12px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--blue);font-size:12px;font-weight:700}.login-options{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);margin:8px 0 24px}.remember{display:flex;align-items:center;gap:8px}.primary{border:0;background:var(--blue);color:#fff;border-radius:10px;height:50px;width:100%;font-weight:800;box-shadow:0 8px 18px #2864dc30;transition:.2s}.primary:hover{background:#1e54c2;transform:translateY(-1px)}.login-error{display:none;background:#fff0f1;color:#b52c3b;padding:11px 13px;border-radius:9px;font-size:12px;margin:0 0 14px}.demo-note{margin-top:24px;padding:14px 16px;background:#f2f6ff;border:1px solid #e1eaff;border-radius:10px;color:#526580;font-size:12px;line-height:1.7}.demo-note strong{color:#244f9e}.login-foot{font-size:11px;color:#9aa5b4;text-align:center;margin-top:32px}
+    .app{display:none;min-height:100vh}.sidebar{width:248px;background:var(--navy);color:#d4deed;position:fixed;inset:0 auto 0 0;padding:25px 17px;display:flex;flex-direction:column;z-index:5}.sidebar .brand{color:#fff;padding:0 10px 34px}.nav-label{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:#8192ad;font-weight:800;padding:0 12px;margin:8px 0 12px}.nav-link{display:flex;align-items:center;gap:13px;color:#b8c6da;text-decoration:none;padding:12px;border-radius:9px;font-size:13px;font-weight:600;margin:2px 0;transition:.2s}.nav-link:hover,.nav-link.active{background:#ffffff14;color:#fff}.nav-link.active{box-shadow:inset 3px 0 #6ea0ff}.nav-icon{width:20px;text-align:center;font-size:16px}.sidebar-bottom{margin-top:auto;border-top:1px solid #ffffff18;padding-top:17px}.profile-mini{display:flex;align-items:center;gap:10px;padding:10px}.avatar{width:37px;height:37px;border-radius:12px;background:#dce8ff;color:#2859b3;display:grid;place-items:center;font-weight:800}.profile-mini strong{display:block;font-size:12px;color:#fff}.profile-mini small{font-size:10px;color:#9eafc8}.logout{width:100%;border:0;background:none;color:#c4d0e1;text-align:left;padding:12px;font-size:12px}.main{margin-left:248px;padding:30px clamp(20px,4vw,55px);max-width:1600px}.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}.crumb{font-size:12px;color:var(--muted)}.top-right{display:flex;align-items:center;gap:17px}.icon-btn{border:1px solid var(--line);background:#fff;width:39px;height:39px;border-radius:11px;color:#53647c}.user-top{display:flex;align-items:center;gap:10px}.user-top strong{font-size:12px;display:block}.user-top small{color:var(--muted);font-size:10px}.page-title{font:800 26px Manrope,sans-serif;letter-spacing:-.8px;margin:0 0 7px}.page-sub{color:var(--muted);font-size:13px;margin:0 0 25px}.welcome{background:linear-gradient(110deg,#1e4c98,#3477e8);border-radius:17px;color:#fff;padding:25px 29px;display:flex;justify-content:space-between;align-items:center;overflow:hidden;position:relative;margin-bottom:22px}.welcome:after{content:"";position:absolute;width:230px;height:230px;border:35px solid #ffffff12;border-radius:50%;right:8%;top:-110px}.welcome h2{font:800 22px Manrope,sans-serif;margin:0 0 7px}.welcome p{font-size:12px;color:#dce8ff;margin:0}.welcome-tag{position:relative;z-index:1;background:#ffffff20;padding:10px 14px;border:1px solid #ffffff35;border-radius:10px;font-size:11px;font-weight:700}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:23px}.stat,.panel{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}.stat{padding:18px}.stat-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px;font-weight:700}.stat-icon{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:#edf3ff;color:var(--blue);font-size:15px}.stat-value{font:800 27px Manrope,sans-serif;margin:13px 0 4px}.stat-foot{font-size:10px;color:var(--muted)}.content-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:18px}.panel{padding:21px;margin-bottom:18px}.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}.panel h3{font:800 14px Manrope,sans-serif;margin:0}.panel-link{font-size:11px;color:var(--blue);font-weight:800;border:0;background:none}.grade-list{display:grid;gap:15px}.grade-row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}.grade-name{font-size:12px;font-weight:700}.grade-meta{font-size:10px;color:var(--muted);margin-top:4px}.grade-score{font:800 14px Manrope,sans-serif}.bar{height:6px;background:#edf1f6;border-radius:20px;overflow:hidden;margin-top:9px}.bar span{height:100%;display:block;background:var(--blue);border-radius:20px}.exam{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.exam:last-child{border:0;padding-bottom:0}.date-box{min-width:45px;height:48px;background:#edf3ff;color:var(--blue);border-radius:10px;display:grid;place-content:center;text-align:center}.date-box b{font:800 17px Manrope}.date-box small{font-size:9px;font-weight:800;text-transform:uppercase}.exam-info strong{font-size:12px;display:block;margin:2px 0 5px}.exam-info small{font-size:10px;color:var(--muted)}.notice{background:#fff8e9;border:1px solid #f8e8c6;border-radius:11px;padding:14px;color:#85601f;font-size:11px;line-height:1.6}.notice strong{display:block;margin-bottom:4px}.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:470px}th{text-align:left;color:#8a97a9;font-size:10px;text-transform:uppercase;letter-spacing:.6px;padding:11px 9px;border-bottom:1px solid var(--line)}td{padding:14px 9px;border-bottom:1px solid #f0f2f6;font-size:12px}td:first-child{font-weight:700}.pill{padding:5px 8px;border-radius:20px;font-size:10px;font-weight:800;background:#eaf7f1;color:var(--green)}.pill.pending{background:#fff5e7;color:var(--orange)}.calendar-list{display:grid;gap:10px}.calendar-item{display:flex;gap:12px;align-items:center;padding:11px;background:#f8faff;border-radius:10px}.calendar-item .date-box{background:#fff}.calendar-item strong{font-size:11px;display:block}.calendar-item small{font-size:10px;color:var(--muted)}.section{display:none}.section.active{display:block}.mobile-menu{display:none}.footer{text-align:center;color:#a2adbb;font-size:10px;padding:20px}
+    @media(max-width:1050px){.stats{grid-template-columns:repeat(2,1fr)}.content-grid{grid-template-columns:1fr}.sidebar{width:220px}.main{margin-left:220px}}
+    @media(max-width:720px){.login-page{grid-template-columns:1fr}.login-side{display:none}.mobile-brand{display:flex}.login-main{min-height:100vh;padding:30px 25px}.login-card{max-width:420px}.sidebar{transform:translateX(-100%);transition:.25s;width:250px;box-shadow:var(--shadow)}.sidebar.open{transform:translateX(0)}.main{margin-left:0;padding:20px 16px}.mobile-menu{display:inline-grid}.topbar{margin-bottom:23px}.top-right .user-top{display:none}.welcome{padding:21px;align-items:flex-start}.welcome-tag{display:none}.welcome h2{font-size:19px}.stats{gap:10px}.stat{padding:14px}.stat-value{font-size:23px}.page-title{font-size:23px}.panel{padding:16px}.topbar{gap:12px}}
+  </style>
+</head>
+<body>
+  <div class="login-page" id="loginPage">
+    <section class="login-side">
+      <div class="brand"><span class="brand-mark">✦</span> EduConnect</div>
+      <div class="login-copy"><div class="eyebrow">Seu futuro começa aqui</div><h1>Aprender, evoluir e conquistar.</h1><p>Um espaço feito para acompanhar sua jornada escolar. Consulte suas notas, organize suas avaliações e fique por dentro de tudo.</p></div>
+      <div class="side-bottom">© 2026 EduConnect · Portal demonstrativo do aluno</div>
+    </section>
+    <main class="login-main">
+      <form class="login-card" id="loginForm">
+        <div class="brand mobile-brand"><span class="brand-mark" style="background:#edf3ff;color:#2864dc">✦</span> EduConnect</div>
+        <h2>Bem-vindo de volta!</h2><p class="sub">Entre com seus dados para acessar o portal.</p>
+        <div class="login-error" id="loginError">Email ou senha incorretos. Verifique seus dados.</div>
+        <div class="field"><label for="email">Email ou matrícula</label><input id="email" type="email" placeholder="seuemail@exemplo.com" autocomplete="username" required></div>
+        <div class="field"><label for="password">Senha</label><div class="password-wrap"><input id="password" type="password" placeholder="Digite sua senha" autocomplete="current-password" required><button class="show-pass" type="button" id="showPass">Mostrar</button></div></div>
+        <div class="login-options"><label class="remember"><input type="checkbox" id="remember"> Manter conectado neste dispositivo</label><span>Portal escolar</span></div>
+        <button class="primary" type="submit">Entrar no portal&nbsp; →</button>
+        <div class="demo-note"><strong>Acesso demonstrativo</strong><br>Email: davi@gmail.com<br>Senha: 123456</div>
+        <div class="login-foot">Ambiente de demonstração · Dados escolares fictícios</div>
+      </form>
+    </main>
+  </div>
+
+  <div class="app" id="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><span class="brand-mark">✦</span> EduConnect</div>
+      <div class="nav-label">Menu principal</div>
+      <a class="nav-link active" href="#inicio" data-page="inicio"><span class="nav-icon">⌂</span> Visão geral</a>
+      <a class="nav-link" href="#notas" data-page="notas"><span class="nav-icon">▤</span> Notas e boletim</a>
+      <a class="nav-link" href="#provas" data-page="provas"><span class="nav-icon">▣</span> Provas e atividades</a>
+      <a class="nav-link" href="#avisos" data-page="avisos"><span class="nav-icon">♧</span> Comunicados</a>
+      <div class="sidebar-bottom"><div class="profile-mini"><div class="avatar">DS</div><div><strong>Davi Silva</strong><small>9º ano · Turma A</small></div></div><button class="logout" id="logout">↪ &nbsp; Sair da conta</button></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div style="display:flex;align-items:center;gap:13px"><button class="icon-btn mobile-menu" id="menuBtn" aria-label="Abrir menu">☰</button><div class="crumb">Portal do aluno&nbsp; / &nbsp;<span id="crumbName">Visão geral</span></div></div><div class="top-right"><button class="icon-btn" aria-label="Notificações">♧</button><div class="user-top"><div class="avatar">DS</div><div><strong>Davi Silva</strong><small>Estudante</small></div></div></div></header>
+
+      <section class="section active" id="page-inicio">
+        <h1 class="page-title">Visão geral</h1><p class="page-sub">Acompanhe seu desempenho e organize sua rotina escolar.</p>
+        <div class="welcome"><div><h2>Olá, Davi! 👋</h2><p>Que bom ter você por aqui. Continue se dedicando aos seus objetivos.</p></div><div class="welcome-tag">ANO LETIVO 2026</div></div>
+        <div class="stats">
+          <div class="stat"><div class="stat-top">Média geral <span class="stat-icon">★</span></div><div class="stat-value">8,4</div><div class="stat-foot">Bom desempenho geral</div></div>
+          <div class="stat"><div class="stat-top">Frequência <span class="stat-icon">✓</span></div><div class="stat-value">96%</div><div class="stat-foot">Presença nas aulas</div></div>
+          <div class="stat"><div class="stat-top">Avaliações <span class="stat-icon">▣</span></div><div class="stat-value">4</div><div class="stat-foot">Na próxima semana</div></div>
+          <div class="stat"><div class="stat-top">Atividades <span class="stat-icon">▤</span></div><div class="stat-value">2</div><div class="stat-foot">Pendentes de entrega</div></div>
+        </div>
+        <div class="content-grid">
+          <div class="panel"><div class="panel-head"><h3>Desempenho por disciplina</h3><button class="panel-link" data-go="notas">Ver boletim →</button></div><div class="grade-list" id="gradePreview"></div></div>
+          <div><div class="panel"><div class="panel-head"><h3>Próximas avaliações</h3><button class="panel-link" data-go="provas">Ver todas →</button></div><div id="examPreview"></div></div><div class="notice"><strong>📌 Lembrete importante</strong> Organize seu cronograma de estudos e confira os conteúdos indicados pelos professores antes das avaliações.</div></div>
+        </div>
+      </section>
+
+      <section class="section" id="page-notas">
+        <h1 class="page-title">Notas e boletim</h1><p class="page-sub">Consulte suas notas e acompanhe seu rendimento em cada disciplina.</p>
+        <div class="stats"><div class="stat"><div class="stat-top">Média geral <span class="stat-icon">★</span></div><div class="stat-value">8,4</div><div class="stat-foot">Média do período</div></div><div class="stat"><div class="stat-top">Aprovado <span class="stat-icon">✓</span></div><div class="stat-value">6/6</div><div class="stat-foot">Disciplinas acima de 6,0</div></div></div>
+        <div class="panel"><div class="panel-head"><h3>Boletim escolar · 3º trimestre</h3><span class="pill">Dados fictícios</span></div><div class="table-wrap"><table><thead><tr><th>Disciplina</th><th>1ª avaliação</th><th>2ª avaliação</th><th>Média</th><th>Situação</th></tr></thead><tbody id="gradeTable"></tbody></table></div></div>
+      </section>
+
+      <section class="section" id="page-provas">
+        <h1 class="page-title">Provas e atividades</h1><p class="page-sub">Confira o calendário de avaliações e organize seus estudos.</p>
+        <div class="panel"><div class="panel-head"><h3>Calendário de avaliações</h3><span class="pill pending">Próxima semana</span></div><div id="examList"></div></div>
+        <div class="panel"><div class="panel-head"><h3>Atividades pendentes</h3></div><div class="calendar-list"><div class="calendar-item"><div class="date-box"><b>03</b><small>Dez</small></div><div><strong>Lista de exercícios — Matemática</strong><small>Entrega: quinta-feira · 8 questões</small></div><span class="pill pending" style="margin-left:auto">Pendente</span></div><div class="calendar-item"><div class="date-box"><b>04</b><small>Dez</small></div><div><strong>Pesquisa — Ciências</strong><small>Entrega: sexta-feira · Trabalho em grupo</small></div><span class="pill pending" style="margin-left:auto">Pendente</span></div></div></div>
+      </section>
+
+      <section class="section" id="page-avisos">
+        <h1 class="page-title">Comunicados</h1><p class="page-sub">Fique por dentro dos recados e informações da escola.</p>
+        <div class="panel"><div class="exam"><div class="date-box"><b>28</b><small>Nov</small></div><div class="exam-info"><strong>Período de avaliações</strong><small>As avaliações do trimestre acontecerão entre os dias 1 e 4 de dezembro. Consulte o calendário.</small></div></div><div class="exam"><div class="date-box"><b>27</b><small>Nov</small></div><div class="exam-info"><strong>Atualização do portal</strong><small>As notas demonstrativas foram organizadas para facilitar o acompanhamento do desempenho.</small></div></div><div class="exam"><div class="date-box"><b>25</b><small>Nov</small></div><div class="exam-info"><strong>Organização dos estudos</strong><small>Não deixe para estudar na véspera. Separe um horário para revisar cada disciplina.</small></div></div></div>
+      </section>
+      <div class="footer">EduConnect · Portal demonstrativo do aluno · 2026</div>
+    </main>
+  </div>
+  <script>
+    // Credenciais de demonstração. Este projeto é apenas um protótipo visual.
+    const DEMO_EMAIL = 'davi@gmail.com';
+    const DEMO_PASSWORD = '123456';
+
+    const grades = [
+      {subject:'Matemática',a:8.5,b:9.0,average:8.8},
+      {subject:'Português',a:8.0,b:8.5,average:8.3},
+      {subject:'Ciências',a:9.0,b:8.5,average:8.8},
+      {subject:'História',a:7.5,b:8.0,average:7.8},
+      {subject:'Geografia',a:8.5,b:8.0,average:8.3},
+      {subject:'Inglês',a:8.5,b:9.0,average:8.8}
+    ];
+    const exams = [
+      {day:'01',month:'DEZ',subject:'Matemática',detail:'Equações, porcentagem e geometria'},
+      {day:'02',month:'DEZ',subject:'Português',detail:'Orações subordinadas e interpretação'},
+      {day:'03',month:'DEZ',subject:'Ciências',detail:'Sistema digestório e ecologia'},
+      {day:'04',month:'DEZ',subject:'História',detail:'Brasil Império e Proclamação da República'}
+    ];
+    const gradePreview = document.getElementById('gradePreview');
+    const gradeTable = document.getElementById('gradeTable');
+    gradePreview.innerHTML = grades.slice(0,4).map(g => '<div><div class="grade-row"><div><div class="grade-name">'+g.subject+'</div><div class="grade-meta">Média do trimestre</div></div><div class="grade-score">'+g.average.toFixed(1).replace('.',',')+'</div></div><div class="bar"><span style="width:'+g.average*10+'%"></span></div></div>').join('');
+    gradeTable.innerHTML = grades.map(g => '<tr><td>'+g.subject+'</td><td>'+g.a.toFixed(1).replace('.',',')+'</td><td>'+g.b.toFixed(1).replace('.',',')+'</td><td><strong>'+g.average.toFixed(1).replace('.',',')+'</strong></td><td><span class="pill">Aprovado</span></td></tr>').join('');
+    function examMarkup(e){return '<div class="exam"><div class="date-box"><b>'+e.day+'</b><small>'+e.month+'</small></div><div class="exam-info"><strong>'+e.subject+'</strong><small>'+e.detail+'</small></div></div>'}
+    document.getElementById('examPreview').innerHTML = exams.slice(0,3).map(examMarkup).join('');
+    document.getElementById('examList').innerHTML = exams.map(examMarkup).join('');
+
+    const loginPage = document.getElementById('loginPage');
+    const app = document.getElementById('app');
+    document.getElementById('loginForm').addEventListener('submit', function(event){
+      event.preventDefault();
+      const email = document.getElementById('email').value.trim().toLowerCase();
+      const password = document.getElementById('password').value;
+      if(email === DEMO_EMAIL && password === DEMO_PASSWORD){
+        loginPage.style.display = 'none';
+        app.style.display = 'block';
+        document.getElementById('loginError').style.display = 'none';
+      } else {
+        document.getElementById('loginError').style.display = 'block';
+      }
+    });
+    document.getElementById('showPass').addEventListener('click', function(){
+      const field = document.getElementById('password');
+      field.type = field.type === 'password' ? 'text' : 'password';
+      this.textContent = field.type === 'password' ? 'Mostrar' : 'Ocultar';
+    });
+    document.getElementById('logout').addEventListener('click', function(){
+      app.style.display = 'none'; loginPage.style.display = 'grid';
+      document.getElementById('loginForm').reset();
+      document.getElementById('sidebar').classList.remove('open');
+    });
+    function openPage(page){
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      const target = document.getElementById('page-'+page);
+      if(target) target.classList.add('active');
+      document.querySelectorAll('.nav-link').forEach(link => link.classList.toggle('active',link.dataset.page===page));
+      const names = {inicio:'Visão geral',notas:'Notas e boletim',provas:'Provas e atividades',avisos:'Comunicados'};
+      document.getElementById('crumbName').textContent = names[page] || 'Portal';
+      document.getElementById('sidebar').classList.remove('open');
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+    document.querySelectorAll('.nav-link').forEach(link => link.addEventListener('click',e=>{e.preventDefault();openPage(link.dataset.page)}));
+    document.querySelectorAll('[data-go]').forEach(button=>button.addEventListener('click',()=>openPage(button.dataset.go)));
+    document.getElementById('menuBtn').addEventListener('click',()=>document.getElementById('sidebar').classList.toggle('open'));
+  </script>
+</body>
+</html>
